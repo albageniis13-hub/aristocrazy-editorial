@@ -1,0 +1,736 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --header-height: 8vw;
+    --header-small: 90px;
+    --transition: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    color: #222222;
+    background-color: #ffffff;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   CABECERA — DESKTOP
+========================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--header-height);
+
+    background-color: #ffffff;
+
+    border-top: 1px solid #dddddd;
+    border-bottom: 1px solid #222222;
+
+    z-index: 1000;
+
+    transition: height var(--transition);
+}
+
+
+/* LOGOTIPO */
+
+.logo {
+    position: absolute;
+
+    left: 5.8%;
+    top: 50%;
+
+    width: 54.5%;
+
+    transform: translateY(-50%);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity var(--transition),
+        visibility var(--transition);
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* MENÚ HAMBURGUESA */
+
+.menu-button {
+    position: absolute;
+
+    left: 1.6%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 30px;
+    height: 28px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-button span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: #222222;
+}
+
+
+/* NAVEGACIÓN DERECHA */
+
+.navigation {
+    position: absolute;
+
+    right: 1.6%;
+    bottom: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+
+    font-size: 13px;
+    white-space: nowrap;
+
+    transition: bottom var(--transition);
+}
+
+
+/* BUSCADOR */
+
+.search {
+    width: 12.7vw;
+    text-align: left;
+
+    padding: 0 0 9px;
+
+    border-bottom: 1px solid #222222;
+}
+
+
+/* CUENTA Y CESTA */
+
+.account,
+.cart {
+    padding-bottom: 9px;
+}
+
+.cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* =========================================
+   CABECERA AL HACER SCROLL
+========================================= */
+
+.header.scrolled {
+    height: var(--header-small);
+}
+
+.header.scrolled .logo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.header.scrolled .navigation {
+    bottom: 23px;
+}
+
+
+/* =========================================
+   CONTENIDO DE LA LANDING
+========================================= */
+
+main {
+    padding-top: var(--header-height);
+}
+
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: calc(100svh - var(--header-height));
+
+    overflow: hidden;
+
+    background-color: #f5f3f1;
+}
+
+.hero img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   SEGUNDA SECCIÓN PROVISIONAL
+========================================= */
+
+.editorial {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 25px 20px;
+
+    text-align: center;
+    font-size: 10px;
+    color: #777777;
+
+    border-top: 1px solid #dddddd;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+
+    :root {
+        --header-height: 100px;
+        --header-small: 65px;
+    }
+
+    .logo {
+        width: 48%;
+        left: 6%;
+    }
+
+    .menu-button {
+        width: 23px;
+        height: 22px;
+    }
+
+    .navigation {
+        gap: 15px;
+        font-size: 11px;
+        bottom: 16px;
+    }
+
+    .search {
+        width: 11vw;
+    }
+
+    .header.scrolled .navigation {
+        bottom: 14px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: calc(8.3vw + 65px);
+        --header-small: 36px;
+    }
+
+
+    /* LOGOTIPO */
+
+    .logo {
+        top: 14px;
+        left: 5%;
+
+        width: 90%;
+
+        transform: none;
+    }
+
+
+    /* MENÚ HAMBURGUESA */
+
+    .menu-button {
+        left: 4%;
+        top: auto;
+        bottom: 12px;
+
+        width: 14px;
+        height: 13px;
+
+        transform: none;
+
+        transition: bottom var(--transition);
+    }
+
+    .menu-button span {
+        height: 1px;
+    }
+
+
+    /* NAVEGACIÓN */
+
+    .navigation {
+        left: 15%;
+        right: 3%;
+
+        bottom: 9px;
+
+        gap: 12px;
+
+        font-size: 9px;
+    }
+
+    .search {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+
+        padding-bottom: 7px;
+    }
+
+    .account,
+    .cart {
+        padding-bottom: 7px;
+    }
+
+    .cart {
+        gap: 3px;
+    }
+
+    .cart svg {
+        width: 13px;
+        height: 13px;
+    }
+
+
+    /* CABECERA REDUCIDA */
+
+    .header.scrolled .navigation {
+        bottom: 5px;
+    }
+
+    .header.scrolled .menu-button {
+        bottom: 11px;
+    }
+
+
+    /* BANNER MOBILE */
+
+    .hero {
+        height: auto;
+    }
+
+    .hero img {
+        width: 100%;
+        height: auto;
+
+        object-fit: contain;
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .header,
+    .logo,
+    .navigation,
+    .menu-button {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   BANNER RESPONSIVE
+========================================= */
+
+.hero picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================
+   ANIMACIÓN RUEDA
+========================================= */
+
+/* Ocultamos la animación en escritorio */
+
+.wheel-scroll {
+    display: none;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* BANNER PRINCIPAL */
+
+    .hero {
+        width: 100%;
+        height: auto;
+    }
+
+    .hero img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+
+    /* RECORRIDO TOTAL DEL SCROLL */
+
+    .wheel-scroll {
+        display: block;
+        position: relative;
+
+        width: 100%;
+        height: 500svh;
+    }
+
+
+    /* CONTENEDOR FIJO DURANTE EL SCROLL */
+
+    .wheel-sticky {
+        position: sticky;
+
+        top: var(--header-small);
+
+        width: 100%;
+        height: calc(100svh - var(--header-small));
+
+        overflow: hidden;
+
+        background-color: #211b18;
+    }
+
+
+    /* VÍDEOS SUPERPUESTOS */
+
+    .wheel-video {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center;
+
+        opacity: 0;
+
+        pointer-events: none;
+    }
+
+
+    /* VÍDEO VISIBLE */
+
+    .wheel-video.active {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   MOVIMIENTO REDUCIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wheel-scroll {
+        height: auto;
+    }
+
+    .wheel-sticky {
+        position: relative;
+        top: 0;
+    }
+
+}
+
+
+/* =========================================
+   BANNER PRINCIPAL — DESKTOP Y MOBILE
+========================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.hero picture {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   ANIMACIÓN RUEDA — DESKTOP
+========================================= */
+
+.wheel-scroll {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: 500svh;
+}
+
+
+/* CONTENEDOR STICKY */
+
+.wheel-sticky {
+    position: sticky;
+
+    top: var(--header-small);
+
+    width: 100%;
+    height: calc(100svh - var(--header-small));
+
+    overflow: hidden;
+
+    background-color: #211b18;
+}
+
+
+/* VÍDEOS SUPERPUESTOS */
+
+.wheel-video {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* VÍDEO ACTIVO */
+
+.wheel-video.active {
+    opacity: 1;
+}
+
+
+/* =========================================
+   ANIMACIÓN RUEDA — MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .wheel-scroll {
+        height: 500svh;
+    }
+
+    .wheel-sticky {
+        top: var(--header-small);
+
+        height: calc(
+            100svh - var(--header-small)
+        );
+    }
+
+    .wheel-video {
+        object-fit: cover;
+        object-position: center;
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wheel-scroll {
+        height: auto;
+    }
+
+    .wheel-sticky {
+        position: relative;
+        top: 0;
+    }
+
+}
+/* =========================================
+   VÍDEOS EDITORIALES EN LOOP
+========================================= */
+
+.hero-video {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    background-color: #ffffff;
+}
+
+.hero-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    clip-path: inset(2px);
+}
+
+/* DESKTOP */
+
+.hero-video .video-desktop {
+    display: block;
+}
+
+.hero-video .video-mobile {
+    display: none;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .hero-video .video-desktop {
+        display: none;
+    }
+
+    .hero-video .video-mobile {
+        display: block;
+    }
+
+}
+
+/* ANIMACIÓN TIPOGRÁFICA */
+
+.frase-maquina {
+    background-color: #fafafa;
+    aspect-ratio: 1920 / 150;
+}
+
+.frase-maquina video {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+
+    transform: none;
+    clip-path: none;
+    filter: brightness(1);
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .frase-maquina {
+        aspect-ratio: 750 / 150;
+    }
+
+}
