@@ -188,70 +188,25 @@ a {
 }
 
 
-/* =========================================
-   CONTENIDO DE LA LANDING
-========================================= */
+/* CONTENIDO Y BANNERS */
+main { padding-top: var(--header-height); }
+.hero { position: relative; width: 100%; overflow: hidden; background: #fff; }
+.hero picture, .hero img, .hero-link a { display: block; width: 100%; height: auto; }
+.hero-link a { cursor: pointer; }
+footer { padding: 25px 20px; text-align: center; font-size: 10px; color: #777; border-top: 1px solid #ddd; }
 
-main {
-    padding-top: var(--header-height);
-}
+/* VÍDEOS EDITORIALES */
+.hero-video { position: relative; width: 100%; overflow: hidden; line-height: 0; background: #fff; }
+.hero-video video { display: block; width: 100%; height: auto; border: 0; outline: 0; }
+.hero-video .video-mobile { display: none; }
+.frase-maquina { background: #fafafa; aspect-ratio: 1920 / 150; }
+.frase-maquina video { height: 100%; object-fit: fill; filter: brightness(1); }
 
-
-/* =========================================
-   BANNER PRINCIPAL
-========================================= */
-
-.hero {
-    position: relative;
-
-    width: 100%;
-    height: calc(100svh - var(--header-height));
-
-    overflow: hidden;
-
-    background-color: #f5f3f1;
-}
-
-.hero img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-}
-
-
-/* =========================================
-   SEGUNDA SECCIÓN PROVISIONAL
-========================================= */
-
-.editorial {
-    width: 100%;
-    min-height: 100vh;
-    background-color: #ffffff;
-}
-
-
-/* =========================================
-   FOOTER
-========================================= */
-
-footer {
-    padding: 25px 20px;
-
-    text-align: center;
-    font-size: 10px;
-    color: #777777;
-
-    border-top: 1px solid #dddddd;
-}
-
-
-/* =========================================
-   TABLET
-========================================= */
+/* ANILLO: recorrido independiente de la altura visible */
+#ring-scroll { position: relative; width: 100%; background: #fff; --ring-travel: calc(200svh + var(--header-small)); --ring-panel: calc(100svh - var(--header-small)); height: calc(var(--ring-panel) + var(--ring-travel)); }
+.ring-sticky { position: sticky; top: var(--header-small); width: 100%; height: var(--ring-panel); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #fff; }
+#ring-video { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; background: #fff; border: 0; outline: 0; filter: brightness(1); }
+.ring-next-mobile { display: none; }
 
 @media (min-width: 769px) and (max-width: 1200px) {
 
@@ -378,359 +333,28 @@ footer {
     }
 
 
-    /* BANNER MOBILE */
-
-    .hero {
-        height: auto;
-    }
-
-    .hero img {
-        width: 100%;
-        height: auto;
-
-        object-fit: contain;
-    }
-
 }
 
+/* AJUSTES RESPONSIVE DEL CONTENIDO */
+@media (max-width: 768px) {
+    .hero-video .video-desktop { display: none; }
+    .hero-video .video-mobile { display: block; }
+    .frase-maquina { aspect-ratio: 750 / 150; }
+    #ring-scroll { --ring-banner: 100vw; height: auto; }
+    #ring-scroll::after { content: ""; display: block; height: var(--ring-travel); }
+    .ring-sticky { height: auto; justify-content: flex-start; }
+    #ring-video { flex: 0 0 auto; height: var(--ring-banner); max-height: none; }
+    .ring-next-mobile { display: block; width: 100%; flex: 0 0 auto; }
+    .ring-next-mobile img { display: block; width: 100%; height: auto; }
+    #ring-scroll + .hero { display: none; }
+}
 
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
-
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    .header,
-    .logo,
-    .navigation,
-    .menu-button {
-        transition: none;
-    }
-
-}
-
-/* =========================================
-   BANNER RESPONSIVE
-========================================= */
-
-.hero picture {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-
-/* =========================================
-   ANIMACIÓN RUEDA
-========================================= */
-
-/* Ocultamos la animación en escritorio */
-
-.wheel-scroll {
-    display: none;
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-
-    /* BANNER PRINCIPAL */
-
-    .hero {
-        width: 100%;
-        height: auto;
-    }
-
-    .hero img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-    }
-
-
-    /* RECORRIDO TOTAL DEL SCROLL */
-
-    .wheel-scroll {
-        display: block;
-        position: relative;
-
-        width: 100%;
-        height: 500svh;
-    }
-
-
-    /* CONTENEDOR FIJO DURANTE EL SCROLL */
-
-    .wheel-sticky {
-        position: sticky;
-
-        top: var(--header-small);
-
-        width: 100%;
-        height: calc(100svh - var(--header-small));
-
-        overflow: hidden;
-
-        background-color: #211b18;
-    }
-
-
-    /* VÍDEOS SUPERPUESTOS */
-
-    .wheel-video {
-        position: absolute;
-
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 100%;
-
-        object-fit: cover;
-        object-position: center;
-
-        opacity: 0;
-
-        pointer-events: none;
-    }
-
-
-    /* VÍDEO VISIBLE */
-
-    .wheel-video.active {
-        opacity: 1;
-    }
-
-}
-
-
-/* =========================================
-   MOVIMIENTO REDUCIDO
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .wheel-scroll {
-        height: auto;
-    }
-
-    .wheel-sticky {
-        position: relative;
-        top: 0;
-    }
-
-}
-
-
-/* =========================================
-   BANNER PRINCIPAL — DESKTOP Y MOBILE
-========================================= */
-
-.hero {
-    position: relative;
-    width: 100%;
-    height: auto;
-    overflow: hidden;
-    background-color: #ffffff;
-}
-
-.hero picture {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-
-/* =========================================
-   ANIMACIÓN RUEDA — DESKTOP
-========================================= */
-
-.wheel-scroll {
-    display: block;
-    position: relative;
-
-    width: 100%;
-    height: 500svh;
-}
-
-
-/* CONTENEDOR STICKY */
-
-.wheel-sticky {
-    position: sticky;
-
-    top: var(--header-small);
-
-    width: 100%;
-    height: calc(100svh - var(--header-small));
-
-    overflow: hidden;
-
-    background-color: #211b18;
-}
-
-
-/* VÍDEOS SUPERPUESTOS */
-
-.wheel-video {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    opacity: 0;
-
-    pointer-events: none;
-}
-
-
-/* VÍDEO ACTIVO */
-
-.wheel-video.active {
-    opacity: 1;
-}
-
-
-/* =========================================
-   ANIMACIÓN RUEDA — MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-
-    .wheel-scroll {
-        height: 500svh;
-    }
-
-    .wheel-sticky {
-        top: var(--header-small);
-
-        height: calc(
-            100svh - var(--header-small)
-        );
-    }
-
-    .wheel-video {
-        object-fit: cover;
-        object-position: center;
-    }
-
-}
-
-
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .wheel-scroll {
-        height: auto;
-    }
-
-    .wheel-sticky {
-        position: relative;
-        top: 0;
-    }
-
-}
-/* =========================================
-   VÍDEOS EDITORIALES EN LOOP
-========================================= */
-
-.hero-video {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-    line-height: 0;
-    background-color: #ffffff;
-}
-
-.hero-video video {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    outline: 0;
-    clip-path: inset(2px);
-}
-
-/* DESKTOP */
-
-.hero-video .video-desktop {
-    display: block;
-}
-
-.hero-video .video-mobile {
-    display: none;
-}
-
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    .hero-video .video-desktop {
-        display: none;
-    }
-
-    .hero-video .video-mobile {
-        display: block;
-    }
-
-}
-
-/* ANIMACIÓN TIPOGRÁFICA */
-
-.frase-maquina {
-    background-color: #fafafa;
-    aspect-ratio: 1920 / 150;
-}
-
-.frase-maquina video {
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-
-    transform: none;
-    clip-path: none;
-    filter: brightness(1);
-
-    border: none;
-    outline: none;
-    box-shadow: none;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    .frase-maquina {
-        aspect-ratio: 750 / 150;
-    }
-
+    html { scroll-behavior: auto; }
+    .header, .logo, .navigation, .menu-button { transition: none; }
+    #ring-scroll { height: auto; }
+    #ring-scroll::after { display: none; }
+    .ring-sticky { position: relative; top: 0; height: auto; }
+    #ring-video { height: auto; max-height: none; }
 }

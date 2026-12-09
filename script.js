@@ -1,9 +1,26 @@
+// =========================================
+// ELEMENTOS
+// =========================================
+
+const header = document.getElementById('header');
+
+const ringSection = document.getElementById('ring-scroll');
+const ringSticky = document.querySelector('.ring-sticky');
+const ringVideo = document.getElementById('ring-video');
+
+const mobile = window.matchMedia('(max-width: 768px)');
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
+let currentDevice = null;
+let ticking = false;
+
 
 // =========================================
 // CABECERA
 // =========================================
-
-const header = document.getElementById('header');
 
 function updateHeader() {
 
@@ -16,63 +33,26 @@ function updateHeader() {
 
 
 // =========================================
-// ANIMACIÓN RUEDA
+// CARGAR VÍDEO RESPONSIVE
 // =========================================
 
-const wheelSection = document.getElementById('wheel-scroll');
-
-const wheelSticky = document.querySelector('.wheel-sticky');
-
-const videos = Array.from(
-    document.querySelectorAll('.wheel-video')
-);
-
-const mobile = window.matchMedia(
-    '(max-width: 768px)'
-);
-
-const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-);
-
-let activeIndex = 0;
-let currentDevice = null;
-
-
-// =========================================
-// CARGAR VÍDEOS SEGÚN EL DISPOSITIVO
-// =========================================
-
-function loadVideos() {
+function loadVideo() {
 
     const device = mobile.matches
         ? 'mobile'
         : 'desktop';
 
-    // Evitamos recargar si no cambia el dispositivo
-
     if (device === currentDevice) return;
 
     currentDevice = device;
 
-    activeIndex = 0;
+    ringVideo.pause();
 
-    videos.forEach((video, index) => {
+    ringVideo.src = ringVideo.dataset[device];
 
-        video.pause();
+    ringVideo.muted = true;
 
-        video.classList.toggle(
-            'active',
-            index === 0
-        );
-
-        video.src = video.dataset[device];
-
-        video.muted = true;
-
-        video.load();
-
-    });
+    ringVideo.load();
 
     requestUpdate();
 
@@ -80,40 +60,40 @@ function loadVideos() {
 
 
 // =========================================
-// CONTROL DEL SCROLL
+// ANIMACIÓN DEL ANILLO
 // =========================================
 
-function updateWheel() {
+function updateRing() {
+
+    if (reducedMotion.matches) return;
 
     if (
-        reducedMotion.matches ||
-        !wheelSection ||
-        !wheelSticky ||
-        !videos.length
-    ) {
-        return;
-    }
+        ringVideo.readyState < 1 ||
+        !Number.isFinite(ringVideo.duration)
+    ) return;
+
+    if (ringVideo.seeking) return;
 
 
     // Posición de la sección
 
-    const rect = wheelSection.getBoundingClientRect();
+    const rect = ringSection.getBoundingClientRect();
 
     const stickyTop = parseFloat(
-        getComputedStyle(wheelSticky).top
+        getComputedStyle(ringSticky).top
     ) || 0;
 
 
-    // Distancia disponible para la animación
+    // Distancia disponible para el scroll
 
     const scrollDistance =
-        wheelSection.offsetHeight -
-        wheelSticky.offsetHeight;
+        ringSection.offsetHeight -
+        ringSticky.offsetHeight;
 
     if (scrollDistance <= 0) return;
 
 
-    // Progreso total entre 0 y 1
+    // Progreso de la animación
 
     const progress = Math.max(
         0,
@@ -124,73 +104,22 @@ function updateWheel() {
     );
 
 
-    // Repartimos el recorrido entre los 4 vídeos
+    // Fotograma correspondiente
 
-    const totalProgress = progress * videos.length;
-
-    const videoIndex = Math.min(
-        videos.length - 1,
-        Math.floor(totalProgress)
-    );
-
-    const videoProgress =
-        totalProgress - videoIndex;
-
-    const currentVideo = videos[videoIndex];
+    const targetTime =
+        progress * Math.max(
+            0,
+            ringVideo.duration - 1 / 30
+        );
 
 
-    // Esperamos a que el vídeo esté cargado
+    // Actualizar vídeo
 
     if (
-        currentVideo.readyState < 2 ||
-        !Number.isFinite(currentVideo.duration)
-    ) {
-        return;
-    }
-
-
-    // Calculamos el fotograma correspondiente
-
-    const targetTime = Math.max(
-        0,
-        Math.min(
-            currentVideo.duration - 0.02,
-            videoProgress * currentVideo.duration
-        )
-    );
-
-
-    // Actualizamos el fotograma
-
-    if (currentVideo.seeking) return;
-
-    if (
-        Math.abs(
-            currentVideo.currentTime - targetTime
-        ) > 0.015
+        Math.abs(ringVideo.currentTime - targetTime) > 0.015
     ) {
 
-        currentVideo.currentTime = targetTime;
-
-        return;
-
-    }
-
-
-    // Mostramos el vídeo correspondiente
-
-    if (activeIndex !== videoIndex) {
-
-        videos.forEach((video, index) => {
-
-            video.classList.toggle(
-                'active',
-                index === videoIndex
-            );
-
-        });
-
-        activeIndex = videoIndex;
+        ringVideo.currentTime = targetTime;
 
     }
 
@@ -201,25 +130,21 @@ function updateWheel() {
 // OPTIMIZACIÓN DEL SCROLL
 // =========================================
 
-let ticking = false;
-
 function requestUpdate() {
 
-    if (!ticking) {
+    if (ticking) return;
 
-        ticking = true;
+    ticking = true;
 
-        window.requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
 
-            updateHeader();
+        updateHeader();
 
-            updateWheel();
+        updateRing();
 
-            ticking = false;
+        ticking = false;
 
-        });
-
-    }
+    });
 
 }
 
@@ -239,12 +164,9 @@ window.addEventListener(
     requestUpdate
 );
 
-
-// Detectamos el cambio entre desktop y móvil
-
 mobile.addEventListener(
     'change',
-    loadVideos
+    loadVideo
 );
 
 reducedMotion.addEventListener(
@@ -252,21 +174,23 @@ reducedMotion.addEventListener(
     requestUpdate
 );
 
+ringVideo.addEventListener(
+    'loadedmetadata',
+    requestUpdate
+);
 
-// Actualizamos al cargar los vídeos
+ringVideo.addEventListener(
+    'loadeddata',
+    requestUpdate
+);
 
-videos.forEach(video => {
+ringVideo.addEventListener(
+    'seeked',
+    requestUpdate
+);
 
-    video.addEventListener(
-        'loadeddata',
-        requestUpdate
-    );
-
-    video.addEventListener(
-        'seeked',
-        requestUpdate
-    );
-
+ringVideo.addEventListener('error', () => {
+    console.error('Error al cargar el vídeo:', ringVideo.src);
 });
 
 
@@ -274,6 +198,6 @@ videos.forEach(video => {
 // INICIALIZACIÓN
 // =========================================
 
-loadVideos();
+loadVideo();
 
 requestUpdate();
